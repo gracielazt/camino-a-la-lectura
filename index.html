@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Camino a la lectura</title>
+<meta name="claude:search" content="Ruta interactiva en español para desarrollar habilidades prelectoras en cuatro etapas progresivas: conciencia fonológica, conocimiento de letras, memoria verbal y lenguaje verbal. Cada actividad se responde tocando dibujos, tiene voz que lee las consignas, corrige al momento y registra el porcentaje de aciertos con criterio de logro. Mapa de etapas en columnas de colores, para terapia de lenguaje y aula inicial.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Lexend:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#161430);--ink:light-dark(#1d1a3a,#f4f1ff);--soft:light-dark(#f3efe2,#221f44);--line:light-dark(#b9b3d4,#5a5590);--mute:light-dark(#57527a,#bdb7e0);--sun:#ffd23f;--pop:#ef476f;--CF:#1a8fc4;--CL:#e8456b;--MV:#8a5cd6;--LV:#0f9f78;--ok:light-dark(#d7f4e6,#12432f);--okl:light-dark(#0e7a52,#6fe0ad);--no:light-dark(#ffe3e8,#4d1a28);--nol:light-dark(#c0284f,#ff9db5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,Verdana,sans-serif;overflow-x:clip}
+.band{padding:28px max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1,h2,h3{line-height:1.1;margin:0 0 8px;font-weight:600}h2{font-size:28px}h3{font-size:19px}p{margin:0 0 10px;max-width:70ch}
+button,select,input{font:inherit;font-size:16px;color:inherit;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:8px 16px}
+button{cursor:pointer}button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
+.go{background:var(--pop);border-color:var(--pop);color:#fff;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.note{font-size:14px;color:var(--mute)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--sun);color:#1d1a3a}
+header h1{font:700 clamp(34px,6vw,54px)/1 Andika,Verdana,sans-serif}
+header p{font-size:17px;margin:10px 0 0}
+.keys{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:15px}.keys span{display:flex;align-items:center;gap:7px}.keys i{width:16px;height:16px;border-radius:50%}
+#set{background:var(--soft);padding-block:14px}#set label{display:grid;gap:3px;font-size:14px}#set input{width:150px}
+</style>
+<header class="band"><div class="in">
+<h1>Camino a la lectura</h1>
+<p>Cuatro etapas para preparar la lectura y, sobre todo, la comprensión. En cada etapa se trabajan juntas las cuatro áreas del Test de Habilidades Prelectoras (THP).</p>
+<div class="keys"><span><i style="background:var(--CF)"></i>Conciencia fonológica</span><span><i style="background:var(--CL)"></i>Conocimiento de letras</span><span><i style="background:var(--MV)"></i>Memoria verbal</span><span><i style="background:var(--LV)"></i>Lenguaje verbal</span></div>
+</div></header>
+
+<section class="band" id="set"><div class="in row" style="align-items:end">
+<label for="code">Código del estudiante<input id="code" maxlength="12" autocomplete="off" placeholder="p. ej., E01"></label>
+<label for="voice">Voz que lee las consignas<select id="voice"><option value="1">Activada</option><option value="0">Desactivada (lee el adulto)</option></select></label>
+<label for="rate">Velocidad de la voz<select id="rate"><option value="0.7">Lenta</option><option value="0.85">Normal</option></select></label>
+</div></section>
+
+<style>
+#map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;position:relative}
+@media(max-width:900px){#map{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){#map{grid-template-columns:minmax(0,1fr)}}
+.et{background:var(--soft);border-radius:20px;padding:16px}
+.et h3{font-family:Andika,Verdana,sans-serif;font-size:21px}.et>p{font-size:14px;color:var(--mute);margin-bottom:12px}
+.st{display:grid;grid-template-columns:8px minmax(0,1fr);gap:10px;width:100%;text-align:left;padding:10px 12px;margin-top:8px;background:var(--bg);border-color:transparent;line-height:1.25}
+.st>i{border-radius:4px}.st b{font-weight:500;display:block}.st small{font-size:13px;color:var(--mute)}
+.st.done{border-color:var(--okl)}.st.next{border-color:var(--pop);border-style:dashed}
+.st[aria-current=true]{border-color:var(--ink);border-style:solid}
+</style>
+<section class="band"><div class="in">
+<h2>Mapa de la ruta</h2>
+<p class="note">Una actividad está lograda con 80 % o más de aciertos en dos días distintos. El borde discontinuo marca lo siguiente que conviene practicar en cada área.</p>
+<div id="map"></div>
+</div></section>
+
+<style>
+#work{border-top:2px solid var(--line)}
+.fic{border-radius:16px;background:var(--soft);padding:12px 16px;margin:10px 0 18px}.fic summary{cursor:pointer;font-weight:500;min-height:30px}.fic dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:6px 14px;margin:10px 0 0}.fic dt{font-weight:600}.fic dd{margin:0}
+@media(max-width:560px){.fic dl{grid-template-columns:minmax(0,1fr)}.fic dd{margin-bottom:6px}}
+.tag{display:inline-block;color:#fff;border-radius:99px;padding:2px 12px;font-size:14px;margin-bottom:8px}
+#stage{border:3px solid var(--line);border-radius:26px;padding:clamp(16px,3vw,32px);min-height:420px}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.dots i{width:24px;height:10px;border-radius:5px;border:2px solid var(--line)}.dots .now{background:var(--ink);border-color:var(--ink)}.dots .good{background:var(--okl);border-color:var(--okl)}.dots .bad{background:var(--nol);border-color:var(--nol)}
+.ask{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.ask p{font-size:18px;margin:0;flex:1 1 260px}
+.spk{display:inline-flex;align-items:center;gap:8px;font-weight:500}.spk svg{width:22px;height:22px}
+.adult{font-size:14px;color:var(--mute);margin:4px 0 0}
+.show{display:grid;place-items:center;min-height:130px;margin:10px 0}
+.show .pic{font-size:96px;line-height:1}.show .let{font:700 110px/1 Andika,Verdana,sans-serif}
+.opts{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin:12px 0}
+.opts button{display:grid;place-items:center;gap:6px;min-height:150px;border-width:3px;border-radius:22px;padding:12px}
+.pic{font-size:64px;line-height:1.1}.lb{font:400 20px/1.2 Andika,Verdana,sans-serif}.let{font:700 72px/1 Andika,Verdana,sans-serif}
+.cnt{display:flex;gap:8px}.cnt i{width:22px;height:22px;border-radius:50%;background:var(--CF)}
+.good{background:var(--ok)!important;border-color:var(--okl)!important}
+.bad{background:var(--no)!important;border-color:var(--nol)!important;border-style:dashed!important}
+.dim{opacity:.45}
+.sc{display:flex;align-items:center;justify-content:center;gap:6px;font-size:52px;line-height:1}.sc.v{flex-direction:column;gap:0}.sc .ar{font-size:34px;color:var(--mute)}.sc sup{font:600 18px Lexend,sans-serif;color:var(--mute)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0}@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grid button{position:relative;min-height:120px;border-width:3px;border-radius:20px;display:grid;place-items:center}
+.grid b{position:absolute;top:6px;left:8px;background:var(--ink);color:var(--bg);border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-size:15px}
+.fb{border-radius:16px;padding:12px 16px;margin:14px 0;border:2px solid;font-size:17px}
+.story{font:400 21px/1.7 Andika,Verdana,sans-serif;background:var(--soft);border-radius:18px;padding:16px 20px;max-width:none}
+.nums{display:flex;flex-wrap:wrap;gap:28px;margin:16px 0}.nums b{display:block;font-size:40px;line-height:1.1;font-weight:600}
+</style>
+<section class="band" id="work"><div class="in">
+<span class="tag" id="tag"></span>
+<h2 id="aT"></h2>
+<details class="fic" id="fic"><summary>Ficha para el adulto</summary><dl id="ficD"></dl></details>
+<div id="stage"></div>
+</div></section>
+
+<style>
+#res{background:var(--soft)}table{width:100%;border-collapse:collapse;margin:10px 0 18px}td,th{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0}.stack td::before{content:attr(data-l) ": ";font-weight:600}}
+</style>
+<section class="band" id="res"><div class="in"><h2>Registro</h2><div id="log"></div>
+<div class="row"><button id="copy">Copiar registro</button><button id="wipe">Borrar registro</button><span id="msg" role="status"></span></div>
+<p class="note" style="margin-top:12px">El registro se guarda solo en este navegador. Cópialo al terminar la sesión. Usa un código en lugar del nombre del estudiante.</p></div></section>
+
+<style>#guide{background:#1d1a3a;color:#f4f1ff}#guide ul{columns:2 330px;gap:40px;padding-left:20px;margin:0}#guide li{margin-bottom:12px;break-inside:avoid}#guide .note{color:#cfc9f0}</style>
+<section class="band" id="guide"><div class="in"><h2>Cómo usar la ruta</h2><ul>
+<li><b>Parte del perfil, no de la etapa.</b> Empieza cada área en la etapa que corresponde a su resultado en esa subprueba del test. Las áreas pueden avanzar a ritmos distintos.</li>
+<li><b>Siempre en paralelo.</b> En cada sesión combina una actividad de sonidos o letras con una de memoria o lenguaje. En el TDL la comprensión lectora depende tanto de decodificar como de comprender el lenguaje oral.</li>
+<li><b>Modelo, práctica guiada y práctica sola.</b> Haz tú el primer ejercicio en voz alta, el segundo juntos y luego deja que el estudiante responda.</li>
+<li><b>Sonidos aislados con tu voz.</b> La voz del equipo pronuncia mal los fonemas sueltos (/s/, /m/). En esas actividades dilos tú, alargando los sonidos que se pueden alargar.</li>
+<li><b>Apoyos que se retiran.</b> Palmadas, gestos y dibujos ayudan al inicio; quítalos poco a poco cuando el estudiante acierte con seguridad.</li>
+<li><b>Instrucciones cortas.</b> Una consigna a la vez, repetida si hace falta. La memoria de trabajo fonológica suele ser el punto débil en el TDL.</li>
+<li><b>Del cuento al texto.</b> Los cuentos de la etapa 3 y 4 se pueden volver a contar con los dibujos como apoyo, y después sin ellos.</li>
+<li><b>Error como información.</b> La corrección es inmediata y muestra la respuesta. Si una actividad baja de 60 %, vuelve a la anterior del mismo color.</li>
+</ul><p class="note" style="margin-top:14px">La dosis y el criterio de logro son sugerencias de práctica, no normas del test. Esta ruta no reemplaza la evaluación ni sirve para diagnosticar.</p></div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i),S=$('stage');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+
+/* ---------- Dibujos ---------- */
+const P={sol:'☀️',luna:'🌙',pez:'🐟',gato:'🐱',casa:'🏠',tren:'🚂',flor:'🌸',uva:'🍇',oso:'🐻',pato:'🦆',mano:'✋',pelota:'⚽',zapato:'👞',tomate:'🍅',conejo:'🐰',mariposa:'🦋',elefante:'🐘',bicicleta:'🚲',manzana:'🍎',plátano:'🍌',cocodrilo:'🐊',pan:'🍞',mar:'🌊',ratón:'🐭',camión:'🚚',princesa:'👸',barco:'⛵',ventana:'🪟',perro:'🐶',corazón:'❤️',melón:'🍈',botella:'🍾',estrella:'⭐',foca:'🦭',boca:'👄',pera:'🍐',tijera:'✂️',chocolate:'🍫',sofá:'🛋️',sopa:'🍲',papa:'🥔',lupa:'🔍',caballo:'🐴',galleta:'🍪',tortuga:'🐢',corona:'👑',gallina:'🐔',cohete:'🚀',teléfono:'☎️',tenedor:'🍴',girasol:'🌻',dado:'🎲',telaraña:'🕸️',araña:'🕷️',manos:'🙌',latas:'🥫',ropa:'👚',uñas:'💅',nube:'☁️',ojo:'👁️',sal:'🧂',isla:'🏝️',polo:'👕',cuchara:'🥄',lápiz:'✏️',pájaro:'🐦',vaca:'🐄',carro:'🚗',gorro:'🧢',niño:'👦',niña:'👧',Ana:'👧',mamá:'👩',papá:'👨',abuelo:'👴',bebé:'👶',hermano:'👦',parque:'🏞️',playa:'🏖️',castillo:'🏰',helado:'🍦',paraguas:'☂️',caracol:'🐌',sombrero:'🎩',fresa:'🍓'};
+const O=x=>typeof x==='string'?(P[x]?{e:P[x],w:x}:{l:x}):x;
+
+/* ---------- Generadores de ítems ---------- */
+const SYL=[['sol','sol'],['luna','lu-na'],['pez','pez'],['casa','ca-sa'],['pelota','pe-lo-ta'],['tren','tren'],['zapato','za-pa-to'],['mariposa','ma-ri-po-sa'],['gato','ga-to'],['bicicleta','bi-ci-cle-ta']];
+const pick3=(txt,say,list,adult)=>list.map(([t,...o])=>({txt:txt(t),say:say(t),show:P[t]?{e:P[t]}:null,opts:o.map(O),adult}));
+const LET=(ask,list)=>list.map(([t,...o])=>({txt:ask(t),say:[ask(t)],show:{l:t},opts:o.map(l=>({l})),labels:0}));
+const NAMES={a:'a',e:'e',i:'i',o:'o',u:'u',m:'eme',p:'pe',s:'ese',l:'ele',t:'te'};
+const seqMem=list=>list.map(w=>({seq:1,mem:1,txt:`Escucha y toca en orden: ${w.join(', ')}.`,say:w,ans:w,grid:shuf([...w,...shuf(['sol','pez','gato','luna','casa','uva','pato','tren','flor','oso','mano'].filter(x=>!w.includes(x))).slice(0,6-w.length)])}));
+const sc=(k,...e)=>({sc:{k,e}});
+const story=(id,text,qs)=>qs.map(([q,...o])=>({story:id,stext:text,txt:q,say:[q],opts:o.map(O)}));
+
+const ACT=[
+/* Etapa 1 */
+{id:'pal',et:1,ar:'CF',n:'Palmadas de sílabas',obj:'Segmentar palabras en sílabas.',how:'Escuchen la palabra y den una palmada por sílaba. El estudiante toca la cantidad de palmadas.',
+ items:SYL.map(([w,s])=>({txt:`¿Cuántas palmadas tiene «${w}»? (${s})`,say:[`¿Cuántas palmadas tiene ${w}?`,...s.split('-')],show:{e:P[w]},fixed:1,ans:s.split('-').length,opts:[1,2,3,4].map(n=>({n}))})).map(i=>({...i,opts:[i.opts[i.ans-1],...i.opts.filter((_,k)=>k!==i.ans-1)]}))},
+{id:'rim',et:1,ar:'CF',n:'Palabras que riman',obj:'Reconocer palabras que terminan igual.',how:'Dilo marcando el final: «ra-TÓN, ca-MIÓN». Si duda, repite las tres opciones en voz alta.',
+ items:pick3(t=>`¿Cuál termina igual que «${t}»?`,t=>[`¿Cuál termina igual que ${t}?`],[['ratón','camión','sol','pato'],['gato','pato','luna','flor'],['princesa','princesa','barco','pez'].slice(0),['manzana','ventana','perro','sol'],['corazón','melón','casa','uva'],['botella','estrella','gato','tren'],['foca','boca','mano','pera'],['pera','tijera','sol','oso'],['tomate','chocolate','luna','pez']].map(r=>r[0]==='princesa'?['fresa','princesa','barco','pez']:r))},
+{id:'igu',et:1,ar:'CL',n:'Letras gemelas',obj:'Discriminar letras parecidas por su forma.',how:'Señala la letra modelo y pide que busque «la gemela». Nombra las dos letras al terminar.',
+ items:LET(()=>'Busca la letra igual.',[['b','b','d','p','q'],['d','d','b','q','p'],['m','m','n','w','u'],['p','p','q','b','d'],['n','n','u','m','h'],['a','a','o','e','d'],['e','e','c','o','a'],['l','l','i','t','j'],['s','s','z','c','e'],['u','u','n','v','o']]).map(i=>({...i,say:['Busca la letra igual a esta.']}))},
+{id:'me1',et:1,ar:'MV',n:'Memoria de 2 y 3 palabras',obj:'Retener secuencias cortas de palabras en orden.',how:'Que escuche sin mirar los dibujos. Si falla, repite la secuencia una vez marcando cada palabra con un dedo.',
+ items:seqMem([['sol','pez'],['gato','luna'],['casa','uva'],['pato','tren','flor'],['oso','mano','sol'],['pez','casa','luna']])},
+{id:'cat',et:1,ar:'LV',n:'¿Qué es?',obj:'Organizar el vocabulario en categorías.',how:'Después de cada respuesta, pide otro ejemplo de la misma categoría: «¿Qué otra fruta conoces?».',
+ items:[['¿Cuál es una fruta?','plátano','zapato','tren'],['¿Cuál es un animal?','conejo','pelota','casa'],['¿Cuál es ropa?','polo','uva','pez'],['¿Cuál sirve para comer?','cuchara','lápiz','zapato'],['¿Cuál vuela?','pájaro','pez','vaca'],['¿Cuál vive en el agua?','pez','perro','gallina'],['¿Cuál sirve para escribir?','lápiz','cuchara','pelota'],['¿Cuál no es una fruta?','zapato','manzana','uva','pera'],['¿Cuál no es un animal?','carro','gato','oso','pato'],['¿Cuál no es ropa?','plátano','polo','zapato','gorro']].map(([q,...o])=>({txt:q,say:[q],opts:o.map(O)}))},
+/* Etapa 2 */
+{id:'ini',et:2,ar:'CF',n:'Empieza igual',obj:'Identificar la sílaba inicial.',how:'Alarga la primera sílaba: «MAAA-no». Pide que la repita antes de elegir.',
+ items:pick3(t=>`¿Cuál empieza igual que «${t}»?`,t=>[`¿Cuál empieza igual que ${t}?`],[['mano','mariposa','luna','tren'],['sopa','sofá','pato','uva'],['pato','papa','casa','oso'],['luna','lupa','gato','flor'],['casa','caballo','pera','tren'],['gato','galleta','uva','sol'],['pelota','pera','mano','oso'],['tomate','tortuga','luna','pez'],['conejo','corona','pato','flor']])},
+{id:'sin',et:2,ar:'CF',n:'Une las sílabas',obj:'Formar una palabra a partir de sus sílabas (síntesis silábica).',how:'Di las sílabas con una pausa de un segundo. Si es difícil, acorta la pausa.',
+ items:[['pe-lo-ta','pelota','pera','pez'],['ca-ba-llo','caballo','casa','camión'],['ma-ri-po-sa','mariposa','manzana','mano'],['to-ma-te','tomate','tortuga','tren'],['ga-lle-ta','galleta','gato','gallina'],['co-ne-jo','conejo','corona','cohete'],['ma-no','mano','manzana','mariposa'],['te-lé-fo-no','teléfono','tenedor','tomate'],['so-fá','sofá','sopa','sol']].map(([s,...o])=>({txt:`Une: ${s.replace(/-/g,' … ')}`,say:['Escucha y une:',...s.split('-')],opts:o.map(O)}))},
+{id:'nom',et:2,ar:'CL',n:'¿Cuál es la letra…?',obj:'Asociar el nombre de la letra con su forma.',how:'Empieza por las vocales. Si confunde dos letras, trabájalas en días distintos.',
+ items:[['a','e','o'],['e','a','i'],['i','l','u'],['o','a','u'],['u','n','o'],['m','n','p'],['p','b','m'],['s','z','e'],['l','i','t'],['t','l','f']].map(([t,...o])=>({txt:`Toca la letra «${NAMES[t]}».`,say:[`Toca la letra ${NAMES[t]}.`],opts:[t,...o].map(l=>({l})),labels:0}))},
+{id:'me2',et:2,ar:'MV',n:'Memoria de 3 y 4 palabras',obj:'Ampliar la secuencia de palabras que retiene en orden.',how:'Igual que la etapa 1. Puedes enseñarle a repetir las palabras en voz baja mientras espera.',
+ items:seqMem([['gato','sol','uva'],['luna','pato','casa'],['tren','oso','pez','mano'],['flor','gato','luna','uva'],['sol','casa','pato','oso'],['mano','tren','flor','pez']])},
+{id:'or1',et:2,ar:'LV',n:'Escucha y mira',obj:'Comprender oraciones simples: número, posición, negación y emociones.',how:'Después de responder, pide que describa los dibujos que no eligió: «Aquí hay tres gatos».',
+ items:[['Hay dos gatos.',sc('r','🐱','🐱'),sc('r','🐱'),sc('r','🐱','🐱','🐱')],['Hay un perro.',sc('r','🐶'),sc('r','🐶','🐶'),sc('r','🐶','🐶','🐶')],['El pájaro está encima de la casa.',sc('v','🐦','🏠'),sc('v','🏠','🐦'),sc('r','🏠','🐦')],['La pelota está debajo de la silla.',sc('v','🪑','⚽'),sc('v','⚽','🪑'),sc('r','🪑','⚽')],['El niño no tiene sombrero.',sc('r','👦'),sc('v','🎩','👦'),sc('v','🎩','👧')],['La niña está triste.',{e:'😢'},{e:'😊'},{e:'😠'}],['Las niñas comen manzanas.',sc('r','👧','👧','🍎','🍎'),sc('r','👧','🍎'),sc('r','👦','👦','🍌','🍌')]].map(([q,...o])=>({txt:q,say:[q],opts:o,labels:0}))},
+/* Etapa 3 */
+{id:'fon',et:3,ar:'CF',n:'Primer sonido',obj:'Identificar el fonema inicial.',how:'Di tú el sonido, sin nombrar la letra: /sss/, no «ese». Empieza por vocales y sonidos que se pueden alargar.',
+ items:[['a','araña','pez','luna'],['o','oso','mano','tren'],['u','uva','casa','sol'],['s','sol','luna','pato'],['m','mano','gato','uva'],['l','luna','casa','pez'],['f','foca','mano','tren'],['n','nube','gato','sol'],['p','pato','sol','oso'],['t','tomate','luna','uva']].map(([f,...o])=>({txt:`¿Cuál empieza con el sonido /${f}/?`,say:[`¿Cuál empieza con este sonido?`],adult:`Di tú: /${f}${'aousmlfn'.includes(f)?f+f:''}/`,opts:o.map(O)}))},
+{id:'omi',et:3,ar:'CF',n:'Quita un trozo',obj:'Omitir una sílaba o parte de la palabra y descubrir lo que queda.',how:'Separa la palabra con las manos: una mano para cada parte. Al quitar, esconde una mano.',
+ items:[['girasol','gira','sol','luna','flor'],['telaraña','tela','araña','uva','mano'],['lavamanos','lava','manos','sol','pato'],['abrelatas','abre','latas','pelota','pato'],['guardarropa','guarda','ropa','gato','sol'],['cortaúñas','corta','uñas','uva','pez']].map(([w,q,...o])=>({txt:`Di «${w}» sin «${q}». ¿Qué queda?`,say:[`Di ${w}, sin ${q}. ¿Qué queda?`],show:P[w]?{e:P[w]}:null,opts:o.map(O)}))},
+{id:'lin',et:3,ar:'CL',n:'¿Con qué letra empieza?',obj:'Relacionar el sonido inicial con su letra.',how:'Di la palabra alargando el primer sonido y señala la boca. Luego nombra la letra elegida.',
+ items:[['oso','o','a','u'],['uva','u','o','i'],['araña','a','e','o'],['elefante','e','a','i'],['isla','i','e','l'],['mano','m','n','p'],['sol','s','l','z'],['luna','l','t','i'],['pato','p','b','t'],['tomate','t','l','f']].map(([w,...o])=>({txt:`¿Con qué letra empieza «${w}»?`,say:[`¿Con qué letra empieza ${w}?`],show:{e:P[w]},opts:o.map(l=>({l})),labels:0}))},
+{id:'cu1',et:3,ar:'MV',n:'Cuentos cortos',obj:'Recordar los datos de un relato breve (quién, qué, dónde).',how:'Lee o reproduce el cuento una sola vez. Al final pide que lo vuelva a contar con los dibujos.',
+ items:[...story('a','Ana tiene un perro. El perro se llama Bobi. Bobi juega con una pelota en el parque.',[['¿Quién tiene un perro?','Ana','abuelo','bebé'],['¿Con qué juega Bobi?','pelota','gato','manzana'],['¿Dónde juega Bobi?','parque','casa','playa']]),
+  ...story('b','Pedro fue a la playa con su mamá. Hacía mucho sol. Pedro hizo un castillo de arena. Después comió un helado.',[['¿Con quién fue Pedro a la playa?','mamá','papá','abuelo'],['¿Qué hizo Pedro con la arena?','castillo','barco','casa'],['¿Qué comió Pedro después?','helado','pan','manzana']])]},
+{id:'in1',et:3,ar:'LV',n:'Sigue la orden',obj:'Comprender y seguir instrucciones de uno a tres pasos.',how:'Da la orden una vez. Si falla, repítela por partes y señala cada palabra clave.',
+ items:[['Toca el sol.',['sol']],['Toca la luna y después el pez.',['luna','pez']],['Toca el gato y después la manzana.',['gato','manzana']],['Toca la estrella y luego la casa.',['estrella','casa']],['Toca el tren, el sol y el pez.',['tren','sol','pez']],['Toca la casa, la luna y el gato.',['casa','luna','gato']]].map(([q,a])=>({seq:1,txt:q,say:[q],ans:a,grid:['sol','luna','pez','gato','manzana','estrella','casa','tren']}))},
+/* Etapa 4 */
+{id:'fsi',et:4,ar:'CF',n:'Une los sonidos',obj:'Formar una palabra a partir de sus fonemas (síntesis fonémica).',how:'Di cada sonido con una pausa breve. Empieza con palabras de tres sonidos.',
+ items:[['s-o-l','sol','sal','sopa'],['p-a-n','pan','pez','papa'],['p-e-z','pez','pan','pera'],['m-a-r','mar','mano','sol'],['o-s-o','oso','ojo','uva'],['u-v-a','uva','oso','ojo'],['l-u-n-a','luna','lupa','uva'],['p-a-t-o','pato','papa','gato'],['g-a-t-o','gato','pato','galleta'],['m-a-n-o','mano','mar','luna']].map(([s,...o])=>({txt:`Une los sonidos: /${s.replace(/-/g,'/ /')}/`,say:['Escucha los sonidos y únelos.'],adult:`Di tú: /${s.replace(/-/g,'/ … /')}/`,opts:o.map(O)}))},
+{id:'ldi',et:4,ar:'CL',n:'La letra y su dibujo',obj:'Asociar cada letra con palabras que empiezan por su sonido.',how:'Di el sonido de la letra, no su nombre. Al acertar, busquen juntos otra palabra que empiece igual.',
+ items:[['m','mano','sol','pato'],['s','sol','luna','gato'],['l','luna','mano','pez'],['p','pato','tren','uva'],['t','tren','pato','sol'],['f','foca','oso','mano'],['n','nube','luna','uva'],['g','gato','casa','pez'],['c','casa','gato','sol'],['r','ratón','luna','oso']].map(([l,...o])=>({txt:`Toca el dibujo que empieza con la letra «${l}».`,say:['Toca el dibujo que empieza con esta letra.'],adult:'Di tú el sonido de la letra.',show:{l},opts:o.map(O),labels:0}))},
+{id:'cu2',et:4,ar:'MV',n:'Cuentos con «por qué»',obj:'Recordar un relato y hacer inferencias sobre causas y emociones.',how:'Antes de las preguntas, pregunta qué pasó primero y qué pasó al final.',
+ items:[...story('c','Lucía quería pintar un dibujo. Buscó sus colores, pero no los encontró. Su hermano los tenía en su mochila. Lucía le pidió los colores y pintó un sol grande.',[['¿Qué quería hacer Lucía?',{e:'🎨',w:'pintar'},{e:'⚽',w:'jugar'},{e:'😴',w:'dormir'}],['¿Quién tenía los colores?','hermano','mamá','gato'],['¿Qué pintó Lucía?','sol','luna','casa'],['¿Cómo se sintió Lucía al final?',{e:'😊',w:'contenta'},{e:'😢',w:'triste'},{e:'😠',w:'enojada'}]]),
+  ...story('d','Tomás salió al jardín. El cielo estaba gris y empezaron a caer gotas. Tomás corrió a su casa y sacó su paraguas. Cuando volvió, vio un caracol sobre una hoja.',[['¿Cómo estaba el cielo?',{e:'☁️',w:'gris'},{e:'☀️',w:'con sol'},{e:'🌙',w:'de noche'}],['¿Qué sacó Tomás?','paraguas','pelota','gorro'],['¿Por qué sacó el paraguas?',{e:'🌧️',w:'llovía'},{e:'☀️',w:'hacía sol'},{e:'😴',w:'tenía sueño'}],['¿Qué animal vio Tomás?','caracol','perro','pez']])]},
+{id:'or2',et:4,ar:'LV',n:'Oraciones que engañan',obj:'Comprender oraciones reversibles, pasivas y de orden temporal.',how:'Estas oraciones no se entienden por el orden de las palabras. Representa cada una con juguetes antes o después de responder.',
+ items:[['El perro persigue al gato.',sc('c','🐶','🐱'),sc('c','🐱','🐶'),sc('c','🐶','⚽')],['El gato es perseguido por el perro.',sc('c','🐶','🐱'),sc('c','🐱','🐶'),sc('c','🐱','🐭')],['Primero llovió y después salió el sol.',sc('q','🌧️','☀️'),sc('q','☀️','🌧️'),sc('q','🌧️','🌙')],['Antes de dormir, el niño come pan.',sc('q','🍞','🛏️'),sc('q','🛏️','🍞'),sc('q','🍞','⚽')],['El gato no está encima de la caja: está al lado.',sc('r','📦','🐱'),sc('v','🐱','📦'),sc('v','📦','🐱')],['La niña que tiene la pelota está contenta.',sc('r','😊','⚽'),sc('r','😢','⚽'),sc('r','😊','🍎')]].map(([q,...o])=>({txt:q,say:[q],opts:o,labels:0}))},
+{id:'in2',et:4,ar:'LV',n:'Órdenes con antes y después',obj:'Seguir instrucciones con orden invertido, categorías y conjuntos.',how:'Si falla, pregunta: «¿Qué tocas primero?» antes de repetir la orden completa.',
+ items:[['Antes de tocar el sol, toca el perro.',['perro','sol']],['Toca el animal que vuela y después la fruta amarilla.',['pájaro','plátano']],['Toca todas las frutas.',['plátano','uva'],1],['Toca el pez, pero primero toca la pelota.',['pelota','pez']],['Después de tocar el zapato, toca el perro.',['zapato','perro']],['Toca todos los animales.',['pájaro','perro','pez'],1]].map(([q,a,set])=>({seq:1,set,txt:q,say:[q],ans:a,grid:['pájaro','plátano','perro','uva','pelota','pez','zapato','sol']}))},
+{id:'inf',et:4,ar:'LV',n:'Detectives',obj:'Hacer inferencias a partir de pistas (estados, causas y situaciones).',how:'Pregunta «¿Cómo lo sabes?» y que señale la pista. Es el puente directo a la comprensión lectora.',
+ items:[['Juan se puso abrigo, gorro y guantes. ¿Qué tiempo hace?',{e:'❄️',w:'hace frío'},{e:'🏖️',w:'hace calor'},{e:'🌙',w:'es de noche'}],['Ana bosteza y se frota los ojos. ¿Qué le pasa?',{e:'😴',w:'tiene sueño'},{e:'🍽️',w:'tiene hambre'},{e:'😊',w:'está feliz'}],['El perro mueve la cola y salta cuando ve a Luis. ¿Cómo está el perro?',{e:'😊',w:'contento'},{e:'😢',w:'triste'},{e:'😠',w:'enojado'}],['Mamá abre el paraguas. ¿Qué está pasando?',{e:'🌧️',w:'llueve'},{e:'☀️',w:'hace sol'},{e:'🌙',w:'es de noche'}],['Sofía soltó el hilo del globo y ahora llora. ¿Por qué llora?',{e:'🎈',w:'perdió el globo'},{e:'😴',w:'tiene sueño'},{e:'🍎',w:'comió una manzana'}],['En la mesa hay platos y un pastel con velas. ¿Qué celebran?',{e:'🎂',w:'un cumpleaños'},{e:'🏫',w:'el colegio'},{e:'🛏️',w:'la hora de dormir'}]].map(([q,...o])=>({txt:q,say:[q],opts:o}))}];
+const AR={CF:'Conciencia fonológica',CL:'Conocimiento de letras',MV:'Memoria verbal',LV:'Lenguaje verbal'};
+const ET=['','Escuchar y jugar con palabras','Sílabas y nombres de letras','Sonidos y cuentos cortos','Hacia la comprensión lectora'];
+const ETD=['','Ritmo, rima, forma de las letras y vocabulario.','Sílabas, letras por su nombre y oraciones simples.','Fonemas, sonido de las letras, relatos y órdenes.','Unir sonidos, oraciones difíciles e inferencias.'];
+
+/* ---------- Estado y voz ---------- */
+const st=load('cl-set',{code:'',voice:1,rate:.85,act:'pal'});
+let log=load('cl-log',[]),run=0,tm=0;
+const synth=window.speechSynthesis;
+const stop=()=>{run++;clearTimeout(tm);try{synth?.cancel()}catch{}};
+const say1=(t,end)=>{let d=0;const f=()=>{if(!d){d=1;end&&end()}};if(!synth||!+st.voice)return f();
+ const u=new SpeechSynthesisUtterance(t),v=synth.getVoices(),es=v.find(x=>/^es[-_](PE|MX|US|419|CO|AR|CL)/i.test(x.lang))||v.find(x=>/^es/i.test(x.lang));
+ if(es)u.voice=es;u.lang=es?es.lang:'es-PE';u.rate=+st.rate;u.onend=f;u.onerror=f;synth.speak(u);setTimeout(f,2000+t.length*140)};
+const sayList=(parts,done,gap=500)=>{stop();const r=run;let i=0;const nx=()=>{if(r!==run)return;if(i>=parts.length){done&&done();return}say1(parts[i++],()=>{if(r===run)tm=setTimeout(nx,gap)})};nx()};
+const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+
+/* ---------- Dibujo de opciones ---------- */
+const scene=s=>s.k==='v'?`<span class="sc v">${s.e.join('')}</span>`:s.k==='c'?`<span class="sc">${s.e[0]}<span class="ar">→</span>${s.e[1]}</span>`:s.k==='q'?`<span class="sc"><sup>1</sup>${s.e[0]}<span class="ar">→</span><sup>2</sup>${s.e[1]}</span>`:`<span class="sc">${s.e.join('')}</span>`;
+const oh=(o,lab)=>o.n?`<span class="cnt">${'<i></i>'.repeat(o.n)}</span><span class="lb">${o.n}</span>`:o.sc?scene(o.sc):o.l?`<span class="let">${esc(o.l)}</span>`:`<span class="pic">${o.e}</span>${lab&&o.w?`<span class="lb">${esc(o.w)}</span>`:''}`;
+const name=o=>o.n?String(o.n):o.l?`la ${NAMES[o.l]||o.l}`:o.w||'';
+const head=(it,i,n,res)=>`<div class="dots" aria-label="Ejercicio ${i+1} de ${n}">${Array.from({length:n},(_,j)=>`<i class="${j<i?(res[j]?'good':'bad'):j===i?'now':''}"></i>`).join('')}</div>
+ <div class="ask"><p>${esc(it.txt)}</p><button class="spk" id="rep">${SPK}Escuchar otra vez</button></div>${it.adult?`<p class="adult">${esc(it.adult)}. La voz del equipo no pronuncia bien los sonidos aislados.</p>`:''}`;
+
+/* ---------- Ronda ---------- */
+const PRAISE=['¡Muy bien!','¡Eso es!','¡Lo lograste!','¡Excelente!'];
+const round=a=>{stop();let i=0,story='';const res=[],items=a.items;
+ const next=()=>{stop();if(i>=items.length)return end();const it=items[i];
+  if(it.story&&it.story!==story){story=it.story;
+   S.innerHTML=`<h3>Escucha el cuento</h3><p class="story">${esc(it.stext)}</p><div class="row"><button class="spk" id="sp">${SPK}Escuchar el cuento</button><button class="go" id="gq">Ir a las preguntas</button></div><p class="adult">Si la voz está desactivada, lee tú el cuento una vez, despacio.</p>`;
+   $('sp').onclick=()=>sayList(it.stext.split(/(?<=\.)\s/),null,350);$('gq').onclick=next;sayList(it.stext.split(/(?<=\.)\s/),null,350);return}
+  it.seq?seqItem(it):pickItem(it)};
+ const after=ok=>{res[i]=ok;i++;const b=document.createElement('button');b.className='go';b.id='nx';b.textContent=i<items.length?'Siguiente':'Ver resultado';b.onclick=next;$('fbx').append(b);b.focus({preventScroll:true})};
+ const fb=(ok,o)=>{$('fbx').innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'¡Muy bien!':'Mira la respuesta.'}</b> ${ok?'':esc(o?('Es '+name(o)+'.'):'')}</div>`;sayList([ok?PRAISE[Math.random()*4|0]:(o&&name(o)?'Mira, es '+name(o):'Mira, es esta')])};
+ const pickItem=it=>{const lab=it.labels!==0,opts=it.fixed?[...it.opts].sort((x,y)=>x.n-y.n):shuf(it.opts),right=it.opts[0];
+  S.innerHTML=head(it,i,items.length,res)+(it.show?`<div class="show">${it.show.l?`<span class="let">${esc(it.show.l)}</span>`:`<span class="pic">${it.show.e}</span>`}</div>`:'')+`<div class="opts">${opts.map((o,k)=>`<button data-k="${k}" aria-label="${esc(name(o)||'opción '+(k+1))}">${oh(o,lab)}</button>`).join('')}</div><div id="fbx" aria-live="polite"></div>`;
+  $('rep').onclick=()=>sayList(it.say);sayList(it.say);
+  S.querySelector('.opts').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const o=opts[b.dataset.k],ok=o===right;
+   for(const c of S.querySelectorAll('.opts button')){c.disabled=true;const x=opts[c.dataset.k];if(x===right)c.classList.add('good');else if(c!==b)c.classList.add('dim')}
+   if(!ok)b.classList.add('bad');fb(ok,ok?null:right);after(ok)}};
+ const seqItem=it=>{let taps=[];
+  S.innerHTML=head(it,i,items.length,res)+`<div id="gw"><p class="adult" id="wait">${it.mem?'Escucha con atención. Los dibujos aparecen al terminar.':''}</p></div><div class="row" id="ctl" hidden><button id="und">Deshacer</button>${it.set?'<button class="go" id="ok">Listo</button>':''}</div><div id="fbx" aria-live="polite"></div>`;
+  const grid=()=>{$('wait').hidden=true;$('ctl').hidden=false;$('gw').insertAdjacentHTML('beforeend',`<div class="grid">${it.grid.map(w=>`<button data-w="${w}" aria-label="${w}"><span class="pic">${P[w]}</span></button>`).join('')}</div>`);
+   const G=$('gw').querySelector('.grid'),paint=()=>G.querySelectorAll('button').forEach(b=>{const k=taps.indexOf(b.dataset.w);b.querySelector('b')?.remove();if(k>=0)b.insertAdjacentHTML('beforeend',`<b>${k+1}</b>`)});
+   const check=()=>{const ok=it.set?taps.length===it.ans.length&&it.ans.every(w=>taps.includes(w)):taps.every((w,k)=>w===it.ans[k]);
+    G.querySelectorAll('button').forEach(b=>{b.disabled=true;const w=b.dataset.w,k=it.ans.indexOf(w);b.querySelector('b')?.remove();if(k>=0){b.classList.add('good');b.insertAdjacentHTML('beforeend',`<b>${it.set?'✓':k+1}</b>`)}else if(taps.includes(w))b.classList.add('bad');else b.classList.add('dim')});
+    $('ctl').hidden=true;$('fbx').innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'¡Muy bien!':'Mira la respuesta.'}</b> ${ok?'':esc((it.set?'Eran: ':'El orden era: ')+it.ans.join(', ')+'.')}</div>`;sayList([ok?PRAISE[Math.random()*4|0]:(it.set?'Eran ':'Era ')+it.ans.join(', ')]);after(ok)};
+   G.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const w=b.dataset.w;if(taps.includes(w))return;taps.push(w);paint();if(!it.set&&taps.length===it.ans.length)check()};
+   $('und').onclick=()=>{taps.pop();paint()};if(it.set)$('ok').onclick=()=>taps.length&&check()};
+  const play=()=>{$('gw').querySelector('.grid')?.remove();taps=[];$('wait').hidden=false;
+   if(it.mem){if(!+st.voice||!synth){$('wait').innerHTML='Di tú las palabras en voz alta, una por segundo: <b>'+esc(it.ans.join(', '))+'</b>. <button id="shw">Mostrar dibujos</button>';$('shw').onclick=grid}else sayList(['Escucha.',...it.say],grid,700)}
+   else{grid();sayList(it.say)}};
+  $('rep').onclick=play;play()};
+ const end=()=>{stop();const ok=res.filter(Boolean).length,pc=Math.round(ok/items.length*100);log.push({at:Date.now(),code:st.code||'—',id:a.id,ok,n:items.length});save('cl-log',log);drawMap();drawLog();
+  const s=stat(a.id);S.innerHTML=`<h3>${pc>=80?'¡Ronda superada!':pc>=60?'Buen trabajo, sigamos practicando':'Practiquemos más con apoyo'}</h3><div class="nums"><div><b>${ok} de ${items.length}</b>aciertos</div><div><b>${pc} %</b>de acierto</div><div><b>${s.days}</b>de 2 días con 80 % o más</div></div>
+  <p>${s.days>=2?'Actividad lograda. Puedes pasar a la siguiente de este color.':pc>=80?'Repite esta actividad otro día para confirmar el logro.':pc<60?'Conviene volver a la actividad anterior del mismo color o dar más apoyo (modelo, gestos, palmadas).':'Repítela en la próxima sesión.'}</p><div class="row"><button class="go" id="ag">Repetir</button><button id="mp">Volver al mapa</button></div>`;
+  sayList([pc>=80?'¡Ronda superada! ¡Muy bien!':'¡Buen trabajo!']);$('ag').onclick=()=>round(a);$('mp').onclick=()=>document.querySelector('#map').scrollIntoView({block:'start'})};
+ next()};
+
+/* ---------- Mapa, ficha y registro ---------- */
+const day=t=>new Date(t).toLocaleDateString('es-PE');
+const stat=id=>{const r=log.filter(l=>l.id===id&&l.code===(st.code||'—'));const d=new Set(r.filter(l=>l.ok/l.n>=.8).map(l=>day(l.at)));return{n:r.length,best:r.length?Math.max(...r.map(l=>Math.round(l.ok/l.n*100))):null,days:Math.min(2,d.size)}};
+const drawMap=()=>{const nxt=new Set;for(const ar in AR){const f=ACT.filter(a=>a.ar===ar).find(a=>stat(a.id).days<2);if(f)nxt.add(f.id)}
+ $('map').innerHTML=[1,2,3,4].map(e=>`<div class="et"><h3>Etapa ${e} · ${ET[e]}</h3><p>${ETD[e]}</p>${ACT.filter(a=>a.et===e).map(a=>{const s=stat(a.id);return`<button class="st ${s.days>=2?'done':nxt.has(a.id)?'next':''}" data-a="${a.id}" aria-current="${a.id===st.act}"><i style="background:var(--${a.ar})"></i><span><b>${a.n}</b><small>${AR[a.ar]} · ${s.days>=2?'Lograda':s.n?`Mejor: ${s.best} %`:'Sin practicar'}</small></span></button>`}).join('')}</div>`).join('')};
+const open=(id,scroll)=>{const a=ACT.find(x=>x.id===id)||ACT[0];st.act=a.id;keep();
+ $('tag').textContent=`Etapa ${a.et} · ${AR[a.ar]}`;$('tag').style.background=`var(--${a.ar})`;$('aT').textContent=a.n;
+ $('ficD').innerHTML=`<dt>Objetivo</dt><dd>${a.obj}</dd><dt>Área del THP</dt><dd>${AR[a.ar]}</dd><dt>Cómo acompañar</dt><dd>${a.how}</dd><dt>Dosis sugerida</dt><dd>Una ronda (${a.items.length} oportunidades) por sesión, 3 o 4 veces por semana.</dd><dt>Criterio de logro</dt><dd>80 % o más de aciertos en dos días distintos.</dd>`;
+ drawMap();S.innerHTML=`<h3>${a.n}</h3><p style="font-size:18px">${a.obj}</p><p class="note">${a.items.length} ejercicios. Cada uno se escucha y se responde tocando.</p><button class="go" id="st">Empezar</button>`;$('st').onclick=()=>round(a);
+ if(scroll)$('work').scrollIntoView({block:'start'})};
+const nm=l=>(ACT.find(a=>a.id===l.id)||{}).n||l.id;
+const drawLog=()=>{const r=log.filter(l=>l.code===(st.code||'—')).slice().reverse();
+ $('log').innerHTML=r.length?`<table class="stack"><thead><tr><th>Fecha</th><th>Actividad</th><th>Área</th><th>Aciertos</th></tr></thead><tbody>${r.map(l=>{const a=ACT.find(x=>x.id===l.id)||{};return`<tr><td data-l="Fecha">${day(l.at)}</td><td data-l="Actividad">${esc(nm(l))} (etapa ${a.et})</td><td data-l="Área">${AR[a.ar]||''}</td><td data-l="Aciertos"><b>${l.ok} de ${l.n}</b> (${Math.round(l.ok/l.n*100)} %)</td></tr>`}).join('')}</tbody></table>`:`<p>Aún no hay rondas registradas${st.code?' para '+esc(st.code):''}.</p>`;
+ $('copy').disabled=$('wipe').disabled=!r.length};
+$('copy').onclick=async()=>{const r=log.filter(l=>l.code===(st.code||'—')),t=['Código\tFecha\tEtapa\tÁrea\tActividad\tAciertos\tTotal\tPorcentaje',...r.map(l=>{const a=ACT.find(x=>x.id===l.id)||{};return[l.code,day(l.at),a.et,AR[a.ar],nm(l),l.ok,l.n,Math.round(l.ok/l.n*100)].join('\t')})].join('\n');
+ try{await navigator.clipboard.writeText(t);$('msg').textContent='Copiado. Pégalo en una hoja de cálculo.'}catch{$('msg').textContent='No se pudo copiar. Selecciona la tabla y cópiala a mano.'}};
+let arm=0;$('wipe').onclick=()=>{if(!arm){arm=1;$('wipe').textContent='Pulsa otra vez para borrar';setTimeout(()=>{arm=0;$('wipe').textContent='Borrar registro'},4000);return}
+ arm=0;$('wipe').textContent='Borrar registro';log=log.filter(l=>l.code!==(st.code||'—'));save('cl-log',log);drawLog();drawMap();$('msg').textContent='Registro borrado.'};
+
+const keep=()=>save('cl-set',st);
+$('map').onclick=e=>{const b=e.target.closest('[data-a]');if(b){stop();open(b.dataset.a,1)}};
+$('code').value=st.code;$('voice').value=st.voice;$('rate').value=String(st.rate);
+$('code').oninput=e=>{st.code=e.target.value.trim();keep();drawMap();drawLog()};
+$('voice').onchange=e=>{st.voice=+e.target.value;if(!st.voice)stop();keep()};$('rate').onchange=e=>{st.rate=+e.target.value;keep()};
+open(st.act);drawLog();
+}
+</script>
+</body>
+</html>
